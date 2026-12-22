@@ -47,7 +47,7 @@ public static partial class GetVersionAndOffsetsFromHtmlClipboard
                 continue;
 
             string key = line[..colon].ToString();
-            // AHK's default StringCaseSense ignores ASCII case only.
+            // Field names ignore ASCII case only.
             if (!Ascii.IsValid(key))
                 continue;
 
@@ -69,7 +69,7 @@ public static partial class GetVersionAndOffsetsFromHtmlClipboard
 
     private static long ParseOffset(string value)
     {
-        // AHK's string-to-integer formatting reads a numeric prefix, returns zero
+        // Reads a numeric prefix, returns zero
         // without digits, and saturates on overflow. Leading zeros remain decimal.
         ReadOnlySpan<char> prefix = value.AsSpan().TrimStart(" \t");
         if (!prefix.IsEmpty && prefix[0] is '+' or '-')
@@ -80,7 +80,7 @@ public static partial class GetVersionAndOffsetsFromHtmlClipboard
         return ParseIntegerNative(value, 0, hexadecimal ? 16 : 10);
     }
 
-    // The Windows 10+ CRT preserves the original wide-character numeric conversion.
+    // The Windows 10+ CRT provides the wide-character numeric conversion.
     [LibraryImport("ucrtbase.dll", EntryPoint = "_wcstoi64", StringMarshalling = StringMarshalling.Utf16)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
