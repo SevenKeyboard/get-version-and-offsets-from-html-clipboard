@@ -1,3 +1,5 @@
+> Not maintained.
+
 # get-version-and-offsets-from-html-clipboard
 
 Parses the first ten lines of a CF_HTML string on Windows 10+ (.NET 10).
